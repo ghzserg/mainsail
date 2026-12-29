@@ -7,11 +7,11 @@ import { klipperRepos } from '@/store/variables'
 
 @Component
 export default class BaseMixin extends Vue {
-    get apiUrl(): boolean {
+    get apiUrl(): string {
         return this.$store.getters['socket/getUrl']
     }
 
-    get hostUrl(): boolean {
+    get hostUrl(): string {
         return this.$store.getters['socket/getHostUrl']
     }
 
@@ -194,7 +194,7 @@ export default class BaseMixin extends Vue {
                 return { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h12' }
 
             default:
-                return { timeStyle: 'short' }
+                return { timeStyle: 'medium' }
         }
     }
 

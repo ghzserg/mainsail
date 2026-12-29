@@ -89,9 +89,11 @@ interface PrintingObject {
     size: number
 }
 
+type PrintingObjectWithPolygon = PrintingObject & { polygon: PolygonPoint[] }
+
 @Component
 export default class StatusPanelObjectsDialogMap extends Mixins(BaseMixin) {
-    @Prop({ required: false, default: '' }) readonly hoverName!: string
+    @Prop({ type: String, default: '' }) readonly hoverName!: string
     @Ref() readonly tooltipObjectMap!: HTMLDivElement | undefined
 
     coordinationCrossColor = '#888'
@@ -125,8 +127,10 @@ export default class StatusPanelObjectsDialogMap extends Mixins(BaseMixin) {
         )
     }
 
-    get printing_objects_with_polygons(): PrintingObject[] {
-        return this.printing_objects.filter((object) => Array.isArray(object.polygon))
+    get printing_objects_with_polygons(): PrintingObjectWithPolygon[] {
+        return this.printing_objects.filter((object): object is PrintingObjectWithPolygon =>
+            Array.isArray(object.polygon)
+        )
     }
 
     get current_object() {
@@ -207,6 +211,10 @@ export default class StatusPanelObjectsDialogMap extends Mixins(BaseMixin) {
 
     get primaryColor() {
         return this.$store.state.gui.uiSettings.primary ?? defaultPrimaryColor
+    }
+
+    beforeDestroy() {
+        window.removeEventListener('mousemove', this.moveTooltip)
     }
 
     convertX(x: number) {

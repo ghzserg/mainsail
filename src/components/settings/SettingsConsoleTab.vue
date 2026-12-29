@@ -132,7 +132,7 @@
 
 <script lang="ts">
 import { Component, Mixins, Watch } from 'vue-property-decorator'
-import BaseMixin from '../mixins/base'
+import BaseMixin from '@/components/mixins/base'
 import SettingsRow from '@/components/settings/SettingsRow.vue'
 import { Debounce } from 'vue-debounce-decorator'
 import { mdiFilter, mdiPencil, mdiFilterOff, mdiDelete, mdiConsoleLine } from '@mdi/js'
@@ -166,15 +166,17 @@ export default class SettingsConsoleTab extends Mixins(BaseMixin) {
         id: null,
     }
 
-    private rules = {
-        required: (value: string) => value !== '' || 'required',
-        unique: (value: string) => !this.existsPresetName(value) || 'Name already exists',
-    }
-
     private consoleHeightTmp = 300
 
     mounted() {
         this.consoleHeightTmp = this.consoleHeight
+    }
+
+    get rules() {
+        return {
+            required: (value: string) => value !== '' || this.$t('Files.InvalidNameEmpty'),
+            unique: (value: string) => !this.existsPresetName(value) || this.$t('Files.InvalidNameAlreadyExists'),
+        }
     }
 
     get consoleFilters() {

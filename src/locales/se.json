@@ -216,9 +216,9 @@
                 "AutoMapNoLanes": "Ingen bana har laddat filament",
                 "AutoMapUnchanged": "Banorna matchar redan filen",
                 "AutoMapUnmapped": "Inga laddade banor kvar för {tools}",
+                "AutoPa": "Auto PA",
                 "FilamentTypeMismatch": "Filamenttypen i G-koden ({file}) matchar inte den valda filamenttypen ({lane}).",
                 "FilamentWeightNotEnough": "För lite filament i den valda banan ({lane}). Krävs: {required}, tillgängligt: {available}.",
-                "AutoPa": "Auto PA",
                 "Leveling": "Bäddnät"
             },
             "DoYouWantToStartFilename": "Vill du starta {filename}?",

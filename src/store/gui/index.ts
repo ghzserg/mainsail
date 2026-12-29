@@ -156,9 +156,6 @@ export const getDefaultState = (): GuiState => {
             showGCode: false,
             cncMode: false,
         },
-        navigation: {
-            entries: [],
-        },
         uiSettings: {
             mode: defaultMode,
             theme: defaultTheme,
@@ -285,6 +282,7 @@ export const getDefaultState = (): GuiState => {
                 showLogos: true,
                 showName: true,
                 showClimate: true,
+                showToolNumber: true,
                 showUnavailableSpoolColor: false,
             },
             tempchart: {

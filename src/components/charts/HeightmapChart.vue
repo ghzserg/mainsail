@@ -20,7 +20,7 @@ import { VisualMapComponent } from 'echarts/components'
 import { Grid3DComponent } from 'echarts-gl/components'
 import { SurfaceChart } from 'echarts-gl/charts'
 import type { ECharts } from 'echarts/core'
-import type { CallbackDataParams } from 'echarts/types/dist/shared.d'
+import type { CallbackDataParams } from 'echarts/types/dist/shared'
 import type { EChartRef } from '@/types/echarts'
 import ThemeMixin from '@/components/mixins/theme'
 
@@ -48,14 +48,14 @@ type HeightmapTooltipData = CallbackDataParams & {
 
 @Component
 export default class HeightmapChart extends Mixins(BaseMixin, BedmeshMixin, ThemeMixin) {
-    @Prop({ type: Boolean, default: false }) showProbed!: boolean
-    @Prop({ type: Boolean, default: false }) showMesh!: boolean
-    @Prop({ type: Boolean, default: false }) showFlat!: boolean
-    @Prop({ type: Boolean, default: false }) wireframe!: boolean
-    @Prop({ type: Boolean, default: false }) scaleGradient!: boolean
-    @Prop({ type: Number, default: 1 }) scaleZMax!: number
+    @Prop({ type: Boolean, default: false }) readonly showProbed!: boolean
+    @Prop({ type: Boolean, default: false }) readonly showMesh!: boolean
+    @Prop({ type: Boolean, default: false }) readonly showFlat!: boolean
+    @Prop({ type: Boolean, default: false }) readonly wireframe!: boolean
+    @Prop({ type: Boolean, default: false }) readonly scaleGradient!: boolean
+    @Prop({ type: Number, default: 1 }) readonly scaleZMax!: number
 
-    @Ref('heightmap') readonly heightmap!: EChartRef | undefined
+    @Ref() readonly heightmap!: EChartRef | undefined
 
     declare private appliedScaleZMax: number
 

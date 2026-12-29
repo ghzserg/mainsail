@@ -14,7 +14,7 @@
                 @blur="value = target"
                 @focus="$event.target.select()" />
         </form>
-        <v-menu v-if="presets" :offset-y="true" left title="Preheat">
+        <v-menu v-if="presets" :offset-y="true" left>
             <template #activator="{ on, attrs }">
                 <v-btn
                     :disabled="['printing', 'paused'].includes(printer_state)"
@@ -65,7 +65,7 @@ export default class TemperatureInput extends Mixins(BaseMixin, ControlMixin) {
     value: number | string = 0
 
     @Prop({ type: String, required: true }) readonly name!: string
-    @Prop({ type: Number, required: true, default: 0 }) readonly target!: number
+    @Prop({ type: Number, required: true }) readonly target!: number
     @Prop({ type: Number, required: true }) readonly min_temp!: number
     @Prop({ type: Number, required: true }) readonly max_temp!: number
     @Prop({ type: String, required: true }) readonly command!: string

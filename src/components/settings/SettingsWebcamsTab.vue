@@ -26,7 +26,7 @@
 
 <script lang="ts">
 import { Component, Mixins } from 'vue-property-decorator'
-import BaseMixin from '../mixins/base'
+import BaseMixin from '@/components/mixins/base'
 import SettingsRow from '@/components/settings/SettingsRow.vue'
 import { mdiDelete, mdiPencil } from '@mdi/js'
 import WebcamMixin from '@/components/mixins/webcam'
@@ -65,12 +65,14 @@ export default class SettingsWebcamsTab extends Mixins(BaseMixin, WebcamMixin) {
     }
 
     openCrowsnestConf() {
+        if (!this.crowsnestConf) return
+
         this.$store.dispatch('editor/openFile', {
             root: 'config',
             path: '/',
-            filename: this.crowsnestConf?.filename,
-            size: this.crowsnestConf?.size,
-            permissions: this.crowsnestConf?.permissions,
+            filename: this.crowsnestConf.filename,
+            size: this.crowsnestConf.size,
+            permissions: this.crowsnestConf.permissions,
         })
     }
 

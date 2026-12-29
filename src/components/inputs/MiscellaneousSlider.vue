@@ -17,10 +17,8 @@
                     <v-icon v-else-if="type.includes('fan')" small :class="fanClasses">{{ mdiFan }}</v-icon>
                     <span>{{ convertName(name) }}</span>
                     <v-spacer />
-                    <small v-if="rpm !== null" :class="rpmClasses">{{ Math.round(rpm ?? 0) }} RPM</small>
-                    <span v-if="!controllable" class="font-weight-bold">
-                        {{ Math.round(parseFloat(value) * 100) }} %
-                    </span>
+                    <small v-if="rpm !== null" :class="rpmClasses">{{ Math.round(rpm) }} RPM</small>
+                    <span v-if="!controllable" class="font-weight-bold">{{ Math.round(value * 100) }} %</span>
                     <v-icon v-if="controllable && !pwm" @click="switchOutputPin">
                         {{ value ? mdiToggleSwitch : mdiToggleSwitchOffOutline }}
                     </v-icon>
@@ -36,7 +34,7 @@
                             outlined
                             dense
                             class="_slider-input pt-1"
-                            @blur="inputValue = Math.round(parseFloat(sliderValue) * 100)"
+                            @blur="inputValue = Math.round(sliderValue * 100)"
                             @focus="$event.target.select()"
                             @keydown="checkInvalidChars" />
                     </form>
@@ -123,35 +121,16 @@ export default class MiscellaneousSlider extends Mixins(BaseMixin) {
     private inputValue = 0
     private sliderValue = 0
 
-    @Prop({ type: Number, required: true })
-    declare target: number
-
-    @Prop({ type: Number, default: 1 })
-    declare max: number
-
-    @Prop({ type: String, default: '' })
-    declare name: string
-
-    @Prop({ type: String, default: '' })
-    declare type: string
-
-    @Prop({ type: Boolean, default: false })
-    declare controllable: boolean
-
-    @Prop({ type: Boolean, default: false })
-    declare pwm: boolean
-
-    @Prop({ type: [Number, Boolean], default: false })
-    declare rpm: number | boolean
-
-    @Prop({ type: Number, default: 1 })
-    declare multi: number
-
-    @Prop({ type: Number, default: 0 })
-    declare off_below: number
-
-    @Prop({ type: String, default: '' })
-    declare colorOrder: string
+    @Prop({ type: Number, required: true }) readonly target!: number
+    @Prop({ type: Number, default: 1 }) readonly max!: number
+    @Prop({ type: String, default: '' }) readonly name!: string
+    @Prop({ type: String, default: '' }) readonly type!: string
+    @Prop({ type: Boolean, default: false }) readonly controllable!: boolean
+    @Prop({ type: Boolean, default: false }) readonly pwm!: boolean
+    @Prop({ type: Number, default: null }) readonly rpm!: number | null
+    @Prop({ type: Number, default: 1 }) readonly multi!: number
+    @Prop({ type: Number, default: 0 }) readonly off_below!: number
+    @Prop({ type: String, default: '' }) readonly colorOrder!: string
 
     get value(): number {
         return Math.round((this.target / this.max) * 100) / 100

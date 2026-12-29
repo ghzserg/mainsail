@@ -55,7 +55,7 @@
 <script lang="ts">
 import Component from 'vue-class-component'
 import { Mixins, Prop } from 'vue-property-decorator'
-import BaseMixin from '../mixins/base'
+import BaseMixin from '@/components/mixins/base'
 import Panel from '@/components/ui/Panel.vue'
 import { GuiWebcamStateWebcam } from '@/store/gui/webcams/types'
 import { mdiMenuDown, mdiViewGrid, mdiWebcam } from '@mdi/js'
@@ -70,7 +70,7 @@ type WebcamPages = keyof GuiState['view']['webcam']['currentCam']
     },
 })
 export default class WebcamPanel extends Mixins(BaseMixin, WebcamMixin) {
-    @Prop({ default: 'dashboard' }) declare currentPage?: WebcamPages
+    @Prop({ type: String, default: 'dashboard' }) readonly currentPage!: WebcamPages
 
     mdiWebcam = mdiWebcam
     mdiMenuDown = mdiMenuDown
