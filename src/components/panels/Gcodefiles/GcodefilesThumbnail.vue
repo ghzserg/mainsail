@@ -1,5 +1,5 @@
 <template>
-    <v-icon v-if="item.isDirectory">{{ mdiFolder }}</v-icon>
+    <v-icon v-if="isDirectory">{{ mdiFolder }}</v-icon>
     <v-tooltip
         v-else-if="smallThumbnailUrl"
         top
@@ -25,7 +25,7 @@
             </vue-load-image>
         </template>
         <span>
-            <img :src="bigThumbnailUrl" width="250" :alt="item.filename" />
+            <img :src="bigThumbnailUrl ?? undefined" width="250" :alt="item.filename" />
         </span>
     </v-tooltip>
     <v-icon v-else>{{ mdiFile }}</v-icon>
@@ -45,7 +45,7 @@ export default class GcodefilesThumbnail extends Mixins(BaseMixin) {
     mdiFile = mdiFile
     mdiFolder = mdiFolder
 
-    @Prop({ type: Object }) declare readonly item: FileStateGcodefile | ServerJobQueueStateJob
+    @Prop({ type: Object, required: true }) readonly item!: FileStateGcodefile | ServerJobQueueStateJob
 
     get bigThumbnailBackground() {
         return this.$store.state.gui.uiSettings.bigThumbnailBackground ?? defaultBigThumbnailBackground
@@ -57,6 +57,10 @@ export default class GcodefilesThumbnail extends Mixins(BaseMixin) {
         }
 
         return this.bigThumbnailBackground
+    }
+
+    get isDirectory(): boolean {
+        return 'isDirectory' in this.item && this.item.isDirectory
     }
 
     get file(): FileStateGcodefile | null {

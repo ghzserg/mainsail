@@ -199,15 +199,15 @@
                                 <v-row align="center">
                                     <v-col class="col-auto pr-0">
                                         <v-progress-circular
-                                            v-if="printer.socket.isConnecting"
+                                            v-if="printer.socket?.isConnecting"
                                             indeterminate
                                             color="primary"
                                             size="24"
                                             width="2.5" />
                                         <v-icon
-                                            v-if="!printer.socket.isConnecting"
-                                            :color="printer.socket.isConnected ? 'green' : 'red'">
-                                            {{ printer.socket.isConnected ? mdiCheckboxMarkedCircle : mdiCancel }}
+                                            v-if="!printer.socket?.isConnecting"
+                                            :color="printer.socket?.isConnected ? 'green' : 'red'">
+                                            {{ printer.socket?.isConnected ? mdiCheckboxMarkedCircle : mdiCancel }}
                                         </v-icon>
                                     </v-col>
                                     <v-col>{{ getPrinterName(printer.id) }}</v-col>
@@ -335,7 +335,7 @@ export default class TheSelectPrinterDialog extends Mixins(BaseMixin) {
     }
 
     get pathRules() {
-        return [(v: string | null) => !v || v.startsWith('/') || 'Path must start with /']
+        return [(v: string | null) => !v || v.startsWith('/') || this.$t('SelectPrinterDialog.PathInvalid')]
     }
 
     get printers() {

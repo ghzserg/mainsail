@@ -15,14 +15,14 @@
 import { convertName } from '@/plugins/helpers'
 import Component from 'vue-class-component'
 import { Mixins, Ref, Watch } from 'vue-property-decorator'
-import BaseMixin from '../mixins/base'
+import BaseMixin from '@/components/mixins/base'
 import { PrinterTempHistoryStateSerie, PrinterTempHistoryStateSourceEntry } from '@/store/printer/tempHistory/types'
 import type { ECharts } from 'echarts/core'
-import type { ECBasicOption, TopLevelFormatterParams, TooltipPositionCallback } from 'echarts/types/dist/shared.d'
+import type { ECBasicOption, TopLevelFormatterParams, TooltipPositionCallback } from 'echarts/types/dist/shared'
 import type { EChartRef } from '@/types/echarts'
 import { mdiClock } from '@mdi/js'
 import { datasetTypesInPercents } from '@/store/variables'
-import ThemeMixin from '../mixins/theme'
+import ThemeMixin from '@/components/mixins/theme'
 
 interface TempChartTooltipPosition {
     top: number
@@ -32,7 +32,7 @@ interface TempChartTooltipPosition {
 
 @Component
 export default class TempChart extends Mixins(BaseMixin, ThemeMixin) {
-    @Ref('tempchart') readonly tempchart!: EChartRef | undefined
+    @Ref() readonly tempchart!: EChartRef | undefined
 
     hoverChart = false
     isVisible = true

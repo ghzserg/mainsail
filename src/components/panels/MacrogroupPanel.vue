@@ -22,7 +22,7 @@
 
 <script lang="ts">
 import { Component, Mixins, Prop } from 'vue-property-decorator'
-import BaseMixin from '../mixins/base'
+import BaseMixin from '@/components/mixins/base'
 import Panel from '@/components/ui/Panel.vue'
 import MacroButton from '@/components/inputs/MacroButton.vue'
 import { PrinterStateMacro } from '@/store/printer/types'
@@ -34,7 +34,7 @@ import { mdiCodeTags } from '@mdi/js'
 export default class MacrogroupPanel extends Mixins(BaseMixin) {
     mdiCodeTags = mdiCodeTags
 
-    @Prop({ required: true }) declare panelId: string
+    @Prop({ type: String, required: true }) readonly panelId!: string
 
     get macrogroup() {
         return this.$store.state.gui.macros.macrogroups[this.panelId]

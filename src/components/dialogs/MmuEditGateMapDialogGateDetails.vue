@@ -149,7 +149,7 @@
                         </div>
                     </div>
                     <div class="mt-3">
-                        <v-btn color="secondary" @click="showSpoolmanSpoolChooserDialog = true">
+                        <v-btn @click="showSpoolmanSpoolChooserDialog = true">
                             <v-icon left>{{ mdiAdjust }}</v-icon>
                             {{ $t('Panels.MmuPanel.GateMapDialog.ChooseSpool') }}
                         </v-btn>
@@ -195,7 +195,7 @@ export default class MmuEditGateMapDialogGateDetails extends Mixins(BaseMixin, M
     mdiPlus = mdiPlus
     mdiAdjust = mdiAdjust
 
-    @Prop({ required: true }) readonly selectedGate!: number
+    @Prop({ type: Number, required: true }) readonly selectedGate!: number
 
     useSpoolman = false
     showSpoolmanSpoolChooserDialog = false

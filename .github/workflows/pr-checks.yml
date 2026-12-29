@@ -5,8 +5,8 @@ on:
     types: [synchronize, opened, reopened]
 
 jobs:
-  code-style:
-    name: Code style check
+  code-checks:
+    name: Code checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -15,16 +15,30 @@ jobs:
       - name: Install node
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: .nvmrc
+          cache: npm
 
       - name: Install dependencies
+        id: install
         run: npm ci
 
+      # run all checks, even if one of them fails
       - name: Run ESLint
-        run: npx eslint --max-warnings 0 .
+        run: npm run lint
 
       - name: Run Prettier
-        run: npx prettier --check .
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run format:check
+
+      # vue-tsc needs components.d.ts, which the build generates
+      - name: Build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+
+      - name: Run vue-tsc
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run type-check
 
   check-translations:
     name: Check translations
@@ -47,7 +61,8 @@ jobs:
         if: steps.changed-files.outputs.any_changed == 'true'
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: .nvmrc
+          cache: npm
 
       - name: Install dependencies
         if: steps.changed-files.outputs.any_changed == 'true'
@@ -122,7 +137,11 @@ jobs:
         if: steps.changed-files.outputs.any_changed == 'true'
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: pr/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            pr/package-lock.json
+            base/package-lock.json
 
       - name: Build base branch
         if: steps.changed-files.outputs.any_changed == 'true'

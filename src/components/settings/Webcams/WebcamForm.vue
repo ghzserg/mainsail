@@ -7,7 +7,7 @@
                     <v-row>
                         <v-col class="d-flex">
                             <v-item-group>
-                                <v-menu v-model="selectIcon" :offset-y="true" title="Icon">
+                                <v-menu v-model="selectIcon" :offset-y="true">
                                     <template #activator="{ on, attrs }">
                                         <v-btn
                                             class="px-2 mr-2 _transition _menu-button"
@@ -234,7 +234,7 @@ export default class WebcamForm extends Mixins(BaseMixin, WebcamMixin) {
     mdiDelete = mdiDelete
     mdiMenuDown = mdiMenuDown
 
-    @Prop({ type: Object, required: true }) private webcam!: GuiWebcamStateWebcam
+    @Prop({ type: Object, required: true }) readonly webcam!: GuiWebcamStateWebcam
     @Prop({ type: String, default: 'create' }) readonly type!: 'create' | 'edit'
 
     selectIcon = false
